@@ -9,6 +9,7 @@ var DOMINIO = 'institutogiranda.com.br';
 var NOME_PLANILHA = 'Giranda Gestão – dados';
 var NOME_PASTA = 'Giranda Gestão – arquivos';
 var FUSO = 'America/Sao_Paulo';
+var ICONE = 'https://joaoborban.github.io/giranda/favicon-64.png'; // a roda de pedrinhas, servida pela casca
 
 var COLS = {
   Pessoas: ['id', 'email', 'nome', 'papel', 'perfil', 'projetos', 'cor', 'ativo', 'lemb_diario', 'lemb_semanal', 'lemb_hora'],
@@ -42,6 +43,7 @@ function doGet() {
   }
   return HtmlService.createTemplateFromFile('Index').evaluate()
     .setTitle('Giranda Gestão')
+    .setFaviconUrl(ICONE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
